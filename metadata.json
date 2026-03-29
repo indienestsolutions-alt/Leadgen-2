@@ -1,0 +1,7 @@
+{
+  "name": "LeadGen AI- 2",
+  "description": "Professional lead extraction and analysis platform powered by Gemini with Google Search and Maps grounding.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "A professional lead extracted from Google Search or Maps.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "location": { "type": "string" },
+        "website": { "type": "string" },
+        "description": { "type": "string" },
+        "source": { "type": "string", "enum": ["google_search", "google_maps"] },
+        "sourceUrl": { "type": "string" },
+        "extractedAt": { "type": "number" }
+      },
+      "required": ["id", "userId", "name", "source", "extractedAt"]
+    },
+    "SearchHistory": {
+      "title": "Search History",
+      "description": "A record of a lead generation search session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "number" },
+        "query": { "type": "string" },
+        "location": { "type": "string" },
+        "tool": { "type": "string" },
+        "resultsCount": { "type": "number" }
+      },
+      "required": ["id", "userId", "timestamp", "query", "location", "tool", "resultsCount"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user profile in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Collection of extracted leads."
+    },
+    "/searchHistory/{historyId}": {
+      "schema": "SearchHistory",
+      "description": "Collection of search history items."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user profiles."
+    }
+  }
+}
